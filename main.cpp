@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include "lcd.h"
 #include "uart.h"
+#include "my_utils.h"
 
 // https://wokwi.com/projects/416241646559459329
 
@@ -19,22 +20,22 @@
 #define BIT_CHECK(a,b) (!!((a) & (1ULL<<(b)))) 
 #define BUTTON_IS_CLICKED(PINB,BUTTON_PIN) !BIT_CHECK(PINB,BUTTON_PIN)
 
-enum displayType{
-    text,
-    blink,
-    scroll
-}
+// enum displayType{
+//     text,
+//     blink,
+//     scroll
+// }
 
-class custmer:
-    char* name
-    int paid
-    message* messages;
+// class custmer:
+//     char* name
+//     int paid
+//     message* messages;
 
 
 
-scrut message:
-    char* message
-    displayType displaytype;
+// scrut message:
+//     char* message
+//     displayType displaytype;
 
 
 
@@ -45,7 +46,7 @@ int main(void){
     lcd.Initialize(); // Initialize the LCD
     lcd.Clear();      // Clear the LCD
 
-    lcd.WriteText((char *)"Hej hej");
+    // lcd.WriteText((char *)"Hej hej");
     printf("Hej hej\n");
     int r = 12;
     printf("Hej 2 %d\n",r);
@@ -58,6 +59,7 @@ int main(void){
     // om input så läser vi  1 eller 0 på motsvarande pinne på PIN
     //bool blinking = false;
     while(1){
+        blink(&lcd, "yoyo", 5,0);
     }
     return 0;
 }
