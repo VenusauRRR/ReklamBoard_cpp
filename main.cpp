@@ -59,7 +59,7 @@ int main(void){
     // om input så läser vi  1 eller 0 på motsvarande pinne på PIN
     //bool blinking = false;
     while(1){
-        blink(&lcd, "yoyo", 5,0);
+        blink(&lcd, "yoyo", 5, 0);
     }
     return 0;
 }
