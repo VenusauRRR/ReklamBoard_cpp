@@ -59,7 +59,11 @@ int main(void){
     // om input så läser vi  1 eller 0 på motsvarande pinne på PIN
     //bool blinking = false;
     while(1){
-        blink(&lcd, "yoyo", 5, 0);
+        // //text blinks at column index 5, row 0
+        // blink(&lcd, "yoyo", 5, 0);
+
+        //text scrolls at row 1
+        scroll(&lcd, "yeah", 1);
     }
     return 0;
 }
