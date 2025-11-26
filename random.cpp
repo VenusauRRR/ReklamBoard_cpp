@@ -2,13 +2,13 @@
 #include "customer.h"
 #include <stdbool.h>
 
-int getRandomIdx(Customer *customers, int customer_amount){
+int getRandomCustomerIndex(Customer *customers, int customer_amount){
     int total = 0;
     for(int i = 0; i < customer_amount; i++){
         total += customers[i].getPaid();
     }
 
-    int diceRoll = rand_r() % total;
+    int diceRoll = rand() % total;
     int idx_counter = rand() % customer_amount;
     while(diceRoll > 0){
         diceRoll -= customers[idx_counter].getPaid();
