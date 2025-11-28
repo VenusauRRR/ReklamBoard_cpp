@@ -8,7 +8,6 @@
 #include "uart.h"
 #include "customer.h"
 
-
 void createMessage(Message *message)
 {
 
@@ -26,13 +25,13 @@ void testFunc()
     Message message[3];
     createMessage(message);
     char name[] = "Harry";
-    Customer customer(name,1000, message, 3);
+    Customer customer(name, 1000, message, 3);
 }
 
 Customer::Customer(char *name, int paid, Message messages[], int messageAmount)
 {
     strcpy(this->customerName, name);
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < messageAmount; i++)
     {
         this->messages[i] = messages[i];
     }
@@ -52,4 +51,23 @@ Message Customer::getMessage(int index)
 int Customer::getPaid()
 {
     return paid;
+}
+
+int Customer::getDisplayIdx()
+{
+    return displayIdx;
+}
+
+int Customer::getMessageAmount(){
+    return messageAmount;   
+}
+
+void Customer:: incrementDisplayIdx(){
+    if (displayIdx == messageAmount)
+    {
+        displayIdx = 0;
+        return;
+    }
+    displayIdx++;
+    
 }

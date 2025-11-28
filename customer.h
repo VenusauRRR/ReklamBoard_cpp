@@ -37,6 +37,9 @@ public:
     Message getMessage(int index);
     char *getName();
     int getPaid();
+    int getDisplayIdx();
+    int getMessageAmount();
+    void incrementDisplayIdx();
     Customer(char *name, int paid, Message messages[], int messageAmount);
 };
 
