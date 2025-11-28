@@ -28,16 +28,16 @@ private:
     char customerName[MAX_CHARS];
     Message messages[3];
     int paid;
-    float chance = 0;
+    int messageAmount;
+    int displayIdx;
+
 
 public:
     Customer();
     Message getMessage(int index);
     char *getName();
     int getPaid();
-    float getChance();
-    void setChance(double chance);
-    Customer(char *name, Message messages[], int paid);
+    Customer(char *name, int paid, Message messages[], int messageAmount);
 };
 
 
