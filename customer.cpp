@@ -20,15 +20,10 @@ void createMessage(Message *message)
     message[2].messageType = TEXT;
     strcpy(message[2].customerMessage, "Test2\n");
 }
-void testFunc()
-{
-    Message message[3];
-    createMessage(message);
-    char name[] = "Harry";
-    Customer customer(name, 1000, message, 3);
-}
 
-Customer::Customer(char *name, int paid, Message messages[], int messageAmount)
+
+
+Customer::Customer(char *name, int paid, Message messages[], int messageAmount,MessageOrder messageOrder)
 {
     strcpy(this->customerName, name);
     for (int i = 0; i < messageAmount; i++)
@@ -36,6 +31,8 @@ Customer::Customer(char *name, int paid, Message messages[], int messageAmount)
         this->messages[i] = messages[i];
     }
     this->paid = paid;
+    this->messageAmount = messageAmount;
+    this->messageOrder = messageOrder;
 }
 
 char *Customer::getName()
@@ -71,3 +68,10 @@ void Customer:: incrementDisplayIdx(){
     displayIdx++;
     
 }
+
+MessageOrder Customer::getMessageOrder(){
+    return messageOrder;
+}
+
+
+Customer::Customer(){};

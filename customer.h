@@ -11,6 +11,15 @@ enum MessageType
     SCROLL,
 };
 
+typedef enum{
+    RANDOM,
+    MINUTE,
+    STATIC,
+
+}MessageOrder;
+
+
+
 typedef struct
 {
     char customerMessage[MAX_CHARS];
@@ -20,7 +29,6 @@ typedef struct
 
 void createMessage(Message &message);
 
-void testFunc();
 
 class Customer
 {
@@ -30,7 +38,7 @@ private:
     int paid;
     int messageAmount;
     int displayIdx;
-
+    MessageOrder messageOrder;
 
 public:
     Customer();
@@ -40,7 +48,8 @@ public:
     int getDisplayIdx();
     int getMessageAmount();
     void incrementDisplayIdx();
-    Customer(char *name, int paid, Message messages[], int messageAmount);
+    MessageOrder getMessageOrder();
+    Customer(char *name, int paid, Message messages[], int messageAmount, MessageOrder messageOrder);
 };
 
 
