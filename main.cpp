@@ -6,7 +6,8 @@
 #include "lcd.h"
 #include "uart.h"
 #include "my_utils.h"
-
+#include "createObejct.h"
+#include "customer.h"
 // https://wokwi.com/projects/416241646559459329
 
 // PORTB B (digital pin 8 to 13)
@@ -20,25 +21,6 @@
 #define BIT_CHECK(a,b) (!!((a) & (1ULL<<(b)))) 
 #define BUTTON_IS_CLICKED(PINB,BUTTON_PIN) !BIT_CHECK(PINB,BUTTON_PIN)
 
-// enum displayType{
-//     text,
-//     blink,
-//     scroll
-// }
-
-// class custmer:
-//     char* name
-//     int paid
-//     message* messages;
-
-
-
-// scrut message:
-//     char* message
-//     displayType displaytype;
-
-
-
 int main(void){
     init_serial();
     HD44780 lcd;
@@ -50,7 +32,14 @@ int main(void){
     printf("Hej hej\n");
     int r = 12;
     printf("Hej 2 %d\n",r);
-    // // //Sätt till INPUT_PULLUP
+
+    Customer customerList[5];
+    fillCustomerList(customerList);
+
+    for(int i = 0; i < 5; i++)
+    {
+        printf("Namn: %s MessageOrder: %d \n",customerList[i].getName(), customerList[i].getMessageOrder());
+    }    // // //Sätt till INPUT_PULLUP
     // BIT_CLEAR(DDRB,BUTTON_PIN); // INPUT MODE
     // BIT_SET(PORTB,BUTTON_PIN); 
 

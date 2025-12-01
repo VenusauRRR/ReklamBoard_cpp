@@ -8,7 +8,22 @@
 #include "uart.h"
 #include "customer.h"
 
-Customer::Customer(char *name, int paid, Message messages[], int messageAmount)
+void createMessage(Message *message)
+{
+
+    message[0].messageType = BLINK;
+    strcpy(message[0].customerMessage, "Test\n");
+
+    message[1].messageType = SCROLL;
+    strcpy(message[1].customerMessage, "Test1\n");
+
+    message[2].messageType = TEXT;
+    strcpy(message[2].customerMessage, "Test2\n");
+}
+
+
+
+Customer::Customer(char *name, int paid, Message messages[], int messageAmount,MessageOrder messageOrder)
 {
     strcpy(this->customerName, name);
     for (int i = 0; i < messageAmount; i++)
@@ -16,6 +31,8 @@ Customer::Customer(char *name, int paid, Message messages[], int messageAmount)
         this->messages[i] = messages[i];
     }
     this->paid = paid;
+    this->messageAmount = messageAmount;
+    this->messageOrder = messageOrder;
 }
 
 char *Customer::getName()
@@ -49,4 +66,12 @@ void Customer:: incrementDisplayIdx(){
         return;
     }
     displayIdx++;
+    
 }
+
+MessageOrder Customer::getMessageOrder(){
+    return messageOrder;
+}
+
+
+Customer::Customer(){};
