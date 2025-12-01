@@ -1,15 +1,15 @@
-#ifndef COUSTOMER_H
-#define COUSTOMER_H
+#ifndef CUSTOMER_H
+#define CUSTOMER_H
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
 #define MAX_CHARS 33
-enum MessageType
+typedef enum 
 {
     TEXT,
     BLINK,
     SCROLL,
-};
+}MessageType;
 
 typedef enum{
     RANDOM,
@@ -18,8 +18,6 @@ typedef enum{
 
 }MessageOrder;
 
-
-
 typedef struct
 {
     char customerMessage[MAX_CHARS];
@@ -27,12 +25,9 @@ typedef struct
 
 } Message;
 
-<<<<<<< HEAD
-=======
 void createMessage(Message &message);
 
 
->>>>>>> createObject
 class Customer
 {
 private:
@@ -41,11 +36,8 @@ private:
     int paid;
     int messageAmount;
     int displayIdx;
-<<<<<<< HEAD
-=======
     MessageOrder messageOrder;
 
->>>>>>> createObject
 public:
     Customer();
     Message getMessage(int index);

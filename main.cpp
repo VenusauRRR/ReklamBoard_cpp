@@ -3,11 +3,14 @@
 #include <avr/interrupt.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <stdlib.h>
 #include "lcd.h"
 #include "uart.h"
 #include "my_utils.h"
 #include "createObejct.h"
 #include "customer.h"
+#include "random.h"
+
 // https://wokwi.com/projects/416241646559459329
 
 // PORTB B (digital pin 8 to 13)
@@ -21,6 +24,8 @@
 #define BIT_CHECK(a,b) (!!((a) & (1ULL<<(b)))) 
 #define BUTTON_IS_CLICKED(PINB,BUTTON_PIN) !BIT_CHECK(PINB,BUTTON_PIN)
 
+#define CUSTOMER_AMOUNT 5
+
 int main(void){
     init_serial();
     HD44780 lcd;
@@ -28,31 +33,37 @@ int main(void){
     lcd.Initialize(); // Initialize the LCD
     lcd.Clear();      // Clear the LCD
 
-    // lcd.WriteText((char *)"Hej hej");
-    printf("Hej hej\n");
-    int r = 12;
-    printf("Hej 2 %d\n",r);
-
-    Customer customerList[5];
+    Customer customerList[CUSTOMER_AMOUNT];
     fillCustomerList(customerList);
 
-    for(int i = 0; i < 5; i++)
-    {
-        printf("Namn: %s MessageOrder: %d \n",customerList[i].getName(), customerList[i].getMessageOrder());
-    }    // // //Sätt till INPUT_PULLUP
-    // BIT_CLEAR(DDRB,BUTTON_PIN); // INPUT MODE
-    // BIT_SET(PORTB,BUTTON_PIN); 
-
-    // DATA DIRECTION = avgör mode
-    // om output så skickar vi  1 eller 0 på motsvarande pinne på PORT
-    // om input så läser vi  1 eller 0 på motsvarande pinne på PIN
-    //bool blinking = false;
+    int displayIndex = 0;
+    int prevDisplayIndex = displayIndex;
     while(1){
-        // //text blinks at column index 5, row 0
-        // blink(&lcd, "yoyo", 5, 0);
+        displayIndex = getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT);
+        if(prevDisplayIndex == displayIndex) continue;
+        prevDisplayIndex = displayIndex;
 
-        //text scrolls at row 1
-        scroll(&lcd, "yeah", 1);
+        MessageOrder messageOrder = customerList[displayIndex].getMessageOrder();
+        if(messageOrder == RANDOM){
+            int messageIndex = rand() % customerList[displayIndex].getMessageAmount();
+            switch(customerList[displayIndex].getMessage(messageIndex).messageType){
+                case SCROLL:
+                    scroll(&lcd, (char*)(char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0);
+                    break;
+                case BLINK:
+                    blink(&lcd, (char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0,0);
+                    break;
+                case TEXT:
+                    lcd.WriteText((char*)customerList[displayIndex].getMessage(messageIndex).customerMessage);
+                    break;
+            }
+        } else if(messageOrder == MINUTE){
+
+        } else if(messageOrder == STATIC){
+
+        }
+        lcd.Clear();
+        _delay_ms(3 * 1000);
     }
     return 0;
 }
