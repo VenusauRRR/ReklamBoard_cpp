@@ -22,3 +22,14 @@ void scroll( HD44780 *lcd, char *text, int rowIndex){
         (*lcd).Clear();
     }
 };
+
+void scrollToLeft( HD44780 *lcd, char *text, int rowIndex){
+    //row index: 0-1
+    for (int i = 15; i >= 0; i--)
+    {
+        (*lcd).GoTo(i,rowIndex);
+        (*lcd).WriteText(text);
+        _delay_ms(500);
+        (*lcd).Clear();
+    }
+};
