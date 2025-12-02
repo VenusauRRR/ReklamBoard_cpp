@@ -11,7 +11,7 @@ LDFLAGS=-mmcu=$(MCU)
 PORT=\\\\.\\COM3
 BIN=avrdemo
 OUT=${BIN}.hex
-SOURCES = main.cpp lcd.cpp uart.cpp customer.cpp createObject.cpp random.cpp my_utils.cpp
+SOURCES = main.cpp lcd.cpp uart.cpp customer.cpp createObject.cpp random.cpp my_utils.cpp my_timer.cpp
 
 DEBUG?=1
 

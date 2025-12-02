@@ -10,6 +10,7 @@
 #include "createObejct.h"
 #include "customer.h"
 #include "random.h"
+#include "my_timer.h"
 
 // https://wokwi.com/projects/416241646559459329
 
@@ -28,6 +29,8 @@
 
 int main(void){
     init_serial();
+    my_timer_init();
+    sei();
     HD44780 lcd;
 
     lcd.Initialize(); // Initialize the LCD
