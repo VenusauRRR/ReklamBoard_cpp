@@ -48,7 +48,8 @@ int main(void){
             int messageIndex = rand() % customerList[displayIndex].getMessageAmount();
             switch(customerList[displayIndex].getMessage(messageIndex).messageType){
                 case SCROLL:
-                    scroll(&lcd, (char*)(char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0);
+                    // scroll(&lcd, (char*)(char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0);
+                    scrollToLeft(&lcd, (char*)(char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0);
                     break;
                 case BLINK:
                     blink(&lcd, (char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0,0);
