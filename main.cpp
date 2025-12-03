@@ -54,12 +54,14 @@ int main(void){
     fillCustomerList(customerList);
 
     Customer *displayCustomer = &customerList[0];
-    Customer *prevDisplayIndex = displayCustomer;
+    Customer *prevDisplayCustomer = displayCustomer;
     while(1){
+        // Get random customer to display, making sure it's different from previous.
         displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
-        if(prevDisplayIndex == displayCustomer) continue;
-        prevDisplayIndex = displayCustomer;
+        if(prevDisplayCustomer == displayCustomer) continue;
+        prevDisplayCustomer = displayCustomer;
 
+        // How to display the messages of the chosen customer.
         MessageOrder messageOrder = displayCustomer->getMessageOrder();
         if(messageOrder == RANDOM){
             int messageIndex = rand() % displayCustomer->getMessageAmount();
