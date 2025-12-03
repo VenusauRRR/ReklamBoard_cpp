@@ -27,6 +27,20 @@
 
 #define CUSTOMER_AMOUNT 5
 
+void displayMessage(HD44780 *lcd, Message message){
+    switch(message.messageType){
+        case SCROLL:
+            scrollToLeft(lcd, (char*)(char*)message.customerMessage, 0);
+            break;
+        case BLINK:
+            blink(lcd, (char*)message.customerMessage, 0,0);
+            break;
+        case TEXT:
+            (*lcd).WriteText((char*)message.customerMessage);
+            break;
+    }
+}
+
 int main(void){
     init_serial();
     my_timer_init();
@@ -39,35 +53,24 @@ int main(void){
     Customer customerList[CUSTOMER_AMOUNT];
     fillCustomerList(customerList);
 
-    int displayIndex = 0;
-    int prevDisplayIndex = displayIndex;
+    Customer *displayCustomer = &customerList[0];
+    Customer *prevDisplayIndex = displayCustomer;
     while(1){
-        displayIndex = getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT);
-        if(prevDisplayIndex == displayIndex) continue;
-        prevDisplayIndex = displayIndex;
+        displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
+        if(prevDisplayIndex == displayCustomer) continue;
+        prevDisplayIndex = displayCustomer;
 
-        MessageOrder messageOrder = customerList[displayIndex].getMessageOrder();
+        MessageOrder messageOrder = displayCustomer->getMessageOrder();
         if(messageOrder == RANDOM){
-            int messageIndex = rand() % customerList[displayIndex].getMessageAmount();
-            switch(customerList[displayIndex].getMessage(messageIndex).messageType){
-                case SCROLL:
-                    // scroll(&lcd, (char*)(char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0);
-                    scrollToLeft(&lcd, (char*)(char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0);
-                    break;
-                case BLINK:
-                    blink(&lcd, (char*)customerList[displayIndex].getMessage(messageIndex).customerMessage, 0,0);
-                    break;
-                case TEXT:
-                    lcd.WriteText((char*)customerList[displayIndex].getMessage(messageIndex).customerMessage);
-                    break;
-            }
+            int messageIndex = rand() % displayCustomer->getMessageAmount();
+            displayMessage(&lcd, displayCustomer->getMessage(messageIndex));
         } else if(messageOrder == MINUTE){
-
+            isMinuteEven() ? displayMessage(&lcd, displayCustomer->getMessage(0)) : displayMessage(&lcd, displayCustomer->getMessage(1)); 
         } else if(messageOrder == STATIC){
-
+            displayMessage(&lcd, displayCustomer->getMessage(displayCustomer->getDisplayIdx()));
         }
-        lcd.Clear();
         _delay_ms(3 * 1000);
+        lcd.Clear();
     }
     return 0;
 }
