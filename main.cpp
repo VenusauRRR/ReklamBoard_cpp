@@ -68,6 +68,7 @@ int main(void){
             isMinuteEven() ? displayMessage(&lcd, displayCustomer->getMessage(0)) : displayMessage(&lcd, displayCustomer->getMessage(1)); 
         } else if(messageOrder == STATIC){
             displayMessage(&lcd, displayCustomer->getMessage(displayCustomer->getDisplayIdx()));
+            displayCustomer->incrementDisplayIdx();
         }
         _delay_ms(3 * 1000);
         lcd.Clear();
