@@ -18,7 +18,7 @@ void scroll( HD44780 *lcd, char *text, int rowIndex){
     {
         (*lcd).GoTo(i,rowIndex);
         (*lcd).WriteText(text);
-        _delay_ms(500);
+        _delay_ms(250);
         (*lcd).Clear();
     }
 };
@@ -29,7 +29,7 @@ void scrollToLeft( HD44780 *lcd, char *text, int rowIndex){
     {
         (*lcd).GoTo(i,rowIndex);
         (*lcd).WriteText(text);
-        _delay_ms(500);
+        _delay_ms(250);
         (*lcd).Clear();
     }
 };

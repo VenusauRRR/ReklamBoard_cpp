@@ -56,12 +56,18 @@ int main(void){
 
     Customer *displayCustomer = &customerList[0];
     Customer *prevDisplayCustomer = displayCustomer;
+    unsigned long currentTime = getMilliSec();
+    unsigned long prevTime = currentTime;
     while(1){
-        // Get random customer to display, making sure it's different from previous.
-        displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
-        if(prevDisplayCustomer == displayCustomer) continue;
-        prevDisplayCustomer = displayCustomer;
-
+        currentTime = getMilliSec();
+        printf("Curr: %lu, Prev: %lu\n", currentTime, prevTime);
+        if(currentTime - prevTime >= 3 * 1000){
+            printf("Swap.");
+            // Get random customer to display, making sure it's different from previous.
+            displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
+            if(prevDisplayCustomer == displayCustomer) continue;
+            prevDisplayCustomer = displayCustomer;
+        }
         // How to display the messages of the chosen customer.
         MessageOrder messageOrder = displayCustomer->getMessageOrder();
         if(messageOrder == RANDOM){
@@ -73,8 +79,8 @@ int main(void){
             displayMessage(&lcd, displayCustomer->getMessage(displayCustomer->getDisplayIdx()));
             displayCustomer->incrementDisplayIdx();
         }
-        _delay_ms(3 * 1000);
         lcd.Clear();
+        prevTime = currentTime;
     }
     return 0;
 }
