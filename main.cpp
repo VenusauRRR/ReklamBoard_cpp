@@ -44,6 +44,7 @@ void displayMessage(HD44780 *lcd, Message message){
 int main(void){
     init_serial();
     my_timer_init();
+    my_millitimer_init();
     sei();
     HD44780 lcd;
 

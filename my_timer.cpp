@@ -51,6 +51,10 @@ ISR(TIMER0_COMPA_vect) {
 
 bool isMinuteEven(){
     int minute = seconds / 60;
+    // printf("%lld", milisec)
     return (minute % 2 == 0);
 }
 
+unsigned long getMilliSec(){
+    return milisec;
+}
