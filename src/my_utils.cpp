@@ -26,7 +26,6 @@ void scroll( HD44780 *lcd, char *text, int rowIndex){
 
 void scrollToLeft( HD44780 *lcd, char *text, int rowIndex){
     char buffer[16];
-    int scroller = 0;
     for (size_t i = 0; i < strlen(text)+17; i++)
     {
         if (i < 16){
@@ -35,9 +34,8 @@ void scrollToLeft( HD44780 *lcd, char *text, int rowIndex){
             lcd->GoTo(0,rowIndex);
         }
         if (i > 15){
-            strncpy(buffer,text+scroller,16);
+            strncpy(buffer,text+(i-15),16);
             lcd->WriteText(buffer);
-            scroller += 1;
         } else {
             strncpy(buffer,text,16);
             lcd->WriteText(buffer);
