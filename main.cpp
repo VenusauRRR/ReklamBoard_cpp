@@ -2,9 +2,16 @@
 #include <util/delay.h>
 #include <avr/interrupt.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdbool.h>
-#include "lcd.h"
-#include "uart.h"
+#include "include/lcd.h"
+#include "include/uart.h"
+#include "include/my_utils.h"
+#include "include/createObejct.h"
+#include "include/customer.h"
+#include "include/random.h"
+#include "include/my_timer.h"
+#include "include/random_seed.hpp"
 
 // https://wokwi.com/projects/416241646559459329
 
@@ -19,45 +26,65 @@
 #define BIT_CHECK(a,b) (!!((a) & (1ULL<<(b)))) 
 #define BUTTON_IS_CLICKED(PINB,BUTTON_PIN) !BIT_CHECK(PINB,BUTTON_PIN)
 
-enum displayType{
-    text,
-    blink,
-    scroll
+#define CUSTOMER_AMOUNT 5
+
+void displayMessage(HD44780 *lcd, Message message){
+    switch(message.messageType){
+        case SCROLL:
+            scrollToLeft(lcd, (char*)(char*)message.customerMessage, 0);
+            break;
+        case BLINK:
+            for(int i = 0; i <  5; i++){
+                blink(lcd, (char*)message.customerMessage, 0,0);
+            }
+            break;
+        case TEXT:
+            (*lcd).WriteText((char*)message.customerMessage);
+            _delay_ms(5 * 1000);
+            break;
+    }
 }
 
-class custmer:
-    char* name
-    int paid
-    message* messages;
-
-
-
-scrut message:
-    char* message
-    displayType displaytype;
-
-
-
 int main(void){
+    setup_seed();
     init_serial();
+    my_timer_init();
+    my_millitimer_init();
+    sei();
     HD44780 lcd;
 
     lcd.Initialize(); // Initialize the LCD
     lcd.Clear();      // Clear the LCD
 
-    lcd.WriteText((char *)"Hej hej");
-    printf("Hej hej\n");
-    int r = 12;
-    printf("Hej 2 %d\n",r);
-    // // //Sätt till INPUT_PULLUP
-    // BIT_CLEAR(DDRB,BUTTON_PIN); // INPUT MODE
-    // BIT_SET(PORTB,BUTTON_PIN); 
+    Customer customerList[CUSTOMER_AMOUNT];
+    fillCustomerList(customerList);
 
-    // DATA DIRECTION = avgör mode
-    // om output så skickar vi  1 eller 0 på motsvarande pinne på PORT
-    // om input så läser vi  1 eller 0 på motsvarande pinne på PIN
-    //bool blinking = false;
+    Customer *displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
+    Customer *prevDisplayCustomer = displayCustomer;
+    unsigned long currentTime = getMilliSec();
+    unsigned long prevTime = currentTime;
     while(1){
+        currentTime = getMilliSec();
+        if(currentTime - prevTime >= 20 * 1000){
+            // Get random customer to display, making sure it's different from previous.
+            displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
+            if(prevDisplayCustomer == displayCustomer) continue;
+            prevDisplayCustomer = displayCustomer;
+            prevTime = currentTime;
+        }
+        
+        // How to display the messages of the chosen customer.
+        MessageOrder messageOrder = displayCustomer->getMessageOrder();
+        if(messageOrder == RANDOM){
+            int messageIndex = rand() % displayCustomer->getMessageAmount();
+            displayMessage(&lcd, displayCustomer->getMessage(messageIndex));
+        } else if(messageOrder == MINUTE){
+            isMinuteEven() ? displayMessage(&lcd, displayCustomer->getMessage(0)) : displayMessage(&lcd, displayCustomer->getMessage(1)); 
+        } else if(messageOrder == STATIC){
+            displayMessage(&lcd, displayCustomer->getMessage(displayCustomer->getDisplayIdx()));
+            displayCustomer->incrementDisplayIdx();
+        }
+        lcd.Clear();
     }
     return 0;
 }
