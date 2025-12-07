@@ -28,6 +28,7 @@ all: $(OUTPUTDIR)  $(OUT)
 $(OBJS): Makefile
 
 $(OUTPUTDIR)/%.o:%.cpp
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -MD -o $@ -c $<
 
 %.lss: %.elf
