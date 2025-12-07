@@ -1,4 +1,4 @@
-#include "random_seed.hpp"
+#include "../include/random_seed.hpp"
 
 #include <avr/io.h>
 #include <stdlib.h>

@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
-#include "lcd.h"
-#include "uart.h"
-#include "customer.h"
+#include "../include/lcd.h"
+#include "../include/uart.h"
+#include "../include/customer.h"
 
 void createMessage(Message *message)
 {

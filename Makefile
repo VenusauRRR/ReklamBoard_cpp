@@ -11,7 +11,7 @@ LDFLAGS=-mmcu=$(MCU)
 PORT=\\\\.\\COM3
 BIN=avrdemo
 OUT=${BIN}.hex
-SOURCES = main.cpp lcd.cpp uart.cpp customer.cpp createObject.cpp random.cpp my_utils.cpp my_timer.cpp
+SOURCES = main.cpp src/lcd.cpp src/uart.cpp src/customer.cpp src/createObject.cpp src/random.cpp src/my_utils.cpp src/my_timer.cpp src/random_seed.cpp
 
 DEBUG?=1
 
@@ -37,7 +37,6 @@ $(OUTPUTDIR)/%.o:%.cpp
 	$(CC) -Wl,-Map=$(@:.elf=.map) $(LDFLAGS) -o $@ $^
 	$(AVRSIZE) $@
 
-
 $(OBJS):$(SOURCES)
 
 %.hex: %.elf
@@ -45,7 +44,6 @@ $(OBJS):$(SOURCES)
 
 isp: ${BIN}.hex
 	$(OBJISP) -F -V -c arduino -p ${MCU} -P ${PORT} -U flash:w:$<
-
 
 clean:
 	del "$(OUT)"  *.map *.P *.d

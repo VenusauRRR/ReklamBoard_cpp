@@ -1,8 +1,8 @@
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include "my_timer.h"
 #include <stdio.h>
 #include <stdbool.h>
+#include "../include/my_timer.h"
 
 volatile uint16_t seconds = 0;
 volatile unsigned long milisec = 0;

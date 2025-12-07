@@ -2,15 +2,16 @@
 #include <util/delay.h>
 #include <avr/interrupt.h>
 #include <stdio.h>
-#include <stdbool.h>
 #include <stdlib.h>
-#include "lcd.h"
-#include "uart.h"
-#include "my_utils.h"
-#include "createObejct.h"
-#include "customer.h"
-#include "random.h"
-#include "my_timer.h"
+#include <stdbool.h>
+#include "include/lcd.h"
+#include "include/uart.h"
+#include "include/my_utils.h"
+#include "include/createObejct.h"
+#include "include/customer.h"
+#include "include/random.h"
+#include "include/my_timer.h"
+#include "include/random_seed.hpp"
 
 // https://wokwi.com/projects/416241646559459329
 
@@ -33,15 +34,19 @@ void displayMessage(HD44780 *lcd, Message message){
             scrollToLeft(lcd, (char*)(char*)message.customerMessage, 0);
             break;
         case BLINK:
-            blink(lcd, (char*)message.customerMessage, 0,0);
+            for(int i = 0; i <  5; i++){
+                blink(lcd, (char*)message.customerMessage, 0,0);
+            }
             break;
         case TEXT:
             (*lcd).WriteText((char*)message.customerMessage);
+            _delay_ms(5 * 1000);
             break;
     }
 }
 
 int main(void){
+    setup_seed();
     init_serial();
     my_timer_init();
     my_millitimer_init();
@@ -54,20 +59,20 @@ int main(void){
     Customer customerList[CUSTOMER_AMOUNT];
     fillCustomerList(customerList);
 
-    Customer *displayCustomer = &customerList[0];
+    Customer *displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
     Customer *prevDisplayCustomer = displayCustomer;
     unsigned long currentTime = getMilliSec();
     unsigned long prevTime = currentTime;
     while(1){
         currentTime = getMilliSec();
-        printf("Curr: %lu, Prev: %lu\n", currentTime, prevTime);
-        if(currentTime - prevTime >= 3 * 1000){
-            printf("Swap.");
+        if(currentTime - prevTime >= 20 * 1000){
             // Get random customer to display, making sure it's different from previous.
             displayCustomer = &customerList[getRandomCustomerIndex(customerList, CUSTOMER_AMOUNT)];
             if(prevDisplayCustomer == displayCustomer) continue;
             prevDisplayCustomer = displayCustomer;
+            prevTime = currentTime;
         }
+        
         // How to display the messages of the chosen customer.
         MessageOrder messageOrder = displayCustomer->getMessageOrder();
         if(messageOrder == RANDOM){
@@ -80,7 +85,6 @@ int main(void){
             displayCustomer->incrementDisplayIdx();
         }
         lcd.Clear();
-        prevTime = currentTime;
     }
     return 0;
 }

@@ -1,6 +1,6 @@
 #include <stdlib.h>
-#include "customer.h"
 #include <stdbool.h>
+#include "../include/customer.h"
 
 int getRandomCustomerIndex(Customer *customers, int customer_amount){
     int total = 0;
